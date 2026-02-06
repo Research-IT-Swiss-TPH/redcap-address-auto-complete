@@ -7,4 +7,5 @@ class parts {
     public $number;
     public $code;
     public $city;
+    public $country;
 }

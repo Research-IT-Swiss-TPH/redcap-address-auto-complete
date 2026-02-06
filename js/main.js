@@ -262,7 +262,7 @@ STPH_addressAutoComplete.init = function() {
 
               //  If advanced save is enabled save parts as well
               if(STPH_addressAutoComplete.configuration.options.enable_advanced_save) {
-                var as_data = { street: ui_s.street, number:  ui_s.number, code: ui_s.code, city: ui_s.city, country: "", note: ""};
+                var as_data = { street: ui_s.street, number:  ui_s.number, code: ui_s.code, city: ui_s.city, country: ui_s.country, note: ""};
                 STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
               }
 
@@ -276,7 +276,7 @@ STPH_addressAutoComplete.init = function() {
 
             //  If advanced save is enabled save parts as well
             if(STPH_addressAutoComplete.configuration.options.enable_advanced_save) {
-              var as_data = { street: ui.item.parts.street, number:  ui.item.parts.number, code: ui.item.parts.code, city: ui.item.parts.city, country: "", note: ""};
+              var as_data = { street: ui.item.parts.street, number:  ui.item.parts.number, code: ui.item.parts.code, city: ui.item.parts.city, country: ui.item.parts.country, note: ""};
               STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
             }
             
