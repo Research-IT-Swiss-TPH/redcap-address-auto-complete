@@ -200,7 +200,8 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
                 "url_params"            => $this->getUrlParams(),
                 "base64_logo"           => $this->getApiLogoAsBase64(),
                 "source_identifier"     => $this->api_config->identifier,
-                "has_secondary_action"  => $this->api_config->secondary
+                "has_secondary_action"  => $this->api_config->secondary,
+                "api_attr_index"        => $this->getApiAttributeIndex()
             ),
             "options" => array(
                 "enable_for_data_entry" => $this->isEnabledForDataEntry,
@@ -406,6 +407,28 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
 
         return false;
     }
+
+
+    /**
+     * Gets the attribute index in the API response where the desired data is located
+     *
+     * @return int
+     * @since 3.5.5
+     * @todo Use the name of the attribute that contains the results instead of its position in the JSON object
+     *
+     */
+    private function getApiAttributeIndex(): int
+    {
+        $map = [
+            "mern.gouv.qc.ca" => 1,
+            // "your.api.here" => 1,
+        ];
+
+        // The fallback value is 0
+        return (int) ($map[$this->api_source] ?? 0);
+
+    }
+
 
     /**
      * Renders the module

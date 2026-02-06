@@ -191,7 +191,7 @@ STPH_addressAutoComplete.init = function() {
                 session_id: help.session_id,
                 survey_hash: help.survey_hash,
                 source: api.source_identifier,
-                results: JSON.stringify(Object.values(data)[0]),
+                results: JSON.stringify(Object.values(data)[STPH_addressAutoComplete.configuration.api.api_attr_index]),
                 redcap_csrf_token: help.csrf_token
               })
               .done(function(mappedData){
