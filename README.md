@@ -35,21 +35,25 @@ If you want to add your own API, please make a Pull Request that includes the fo
 - `/sources/sources.json`: Add the API details, such as identifier, url, endpoint, search term, etc.
 - `/sources/your_api_source.php`: Add a mapping function, that maps your API response to the Address class of the module.
 - `/config.json`: Add your api source as a name-value-pair under choices for the project setting `api-source`.
-- `/sources/img/your.api.svg`: Optionally, add a logo of the API in svg format. 
+- `/sources/img/your.api.svg`: Optionally, add a logo of the API in svg format.
+- `/addressAutoComplete.php`:
+  - In the `getMappedResultsBySource` function, add your API source to the `$allowedSources` variable.
+  - The API response may vary depending on the service or endpoint used. In the `getApiAttributeIndex` function, add a mapping to your API source only if the attribute in the API response JSON that contains the list of addresses is not the first attribute.
 
 In case the API is build in a way that secondary actions/requests are needed, you can additionaly include:
 - `/js/secondary/your_api_source.js`: Add a function `STPH_addressAutoComplete.performSecondaryAction` that returns the address object as promise. The response object **must** contain  street, number, code, city, x (longtitude), y (latitude)
 - Also do not forget to add `"secondary": true` to your `/sources/sources.json` for the relevant source, if you want the secondary action to be triggered.
 
 
-If you cannot make the development yourself, but have found a useful API, please [open a Github Issue](https://github.com/tertek/redcap-address-auto-complete/issues) describing the details about the API source to be added.
+If you cannot make the development yourself, but have found a useful API, please [open a Github Issue](https://github.com/Research-IT-Swiss-TPH/redcap-address-auto-complete/issues) describing the details about the API source to be added.
 
 ## Available APIs
 
-Identifier     | Country              | Limitation*    | Authentication |
--------------- | -------------------- | -------------- | -------------- |
-geo.admin.ch   | Switzerland          | 20 / Minute    | no             |
-getaddress.io  | United Kingdom       | 20 / Day       | yes            |
+Identifier      | Country              | Limitation*    | Authentication |
+--------------- | -------------------- | -------------- | -------------- |
+geo.admin.ch    | Switzerland          | 20 / Minute    | no             |
+getaddress.io   | United Kingdom       | 20 / Day       | yes            |
+mern.gouv.qc.ca | Canada (Quebec only) | Unlimited      | no             |
 
 \* For free use.
 
