@@ -43,6 +43,10 @@
                     "value": "getaddress.io"
                 },                
                 {
+                    "name": "mern.gouv.qc.ca",
+                    "value": "mern.gouv.qc.ca"
+                },
+                {
                     "name": "your.api.here",
                     "value": "your.api.here"
                 }

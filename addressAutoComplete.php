@@ -513,7 +513,7 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
         
         //$allowedSources = self::getAllowedSources();    // psalm false negative
         //$allowedSources = array_column((json_decode(file_get_contents("sources/sources.json")))->sources, "identifier");  // identical to getAllowedSources()
-        $allowedSources = ["geo.admin.ch", "getaddress.io"];    //hard coded works
+        $allowedSources = ["geo.admin.ch", "getaddress.io", "mern.gouv.qc.ca"];    //hard coded works
 
         if(!in_array($identifier,  $allowedSources, true)) {
            return [];
