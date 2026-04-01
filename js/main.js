@@ -216,8 +216,9 @@ STPH_addressAutoComplete.init = function() {
           var top = list.position().top + list.outerHeight();
 
           //  Get API Source Logo
+          var base64img = '';
           if(api.base64_logo) {
-            var base64img = '<image style="margin-right:5px;" src="data:image/svg+xml;base64,' + api.base64_logo + '" alt="api-logo" width="10">';
+            base64img = '<image style="margin-right:5px;" src="data:image/svg+xml;base64,' + api.base64_logo + '" alt="api-logo" width="10">';
           }
           $('<div style="left:'+left+'px;top:'+top +'px;width:'+width+'px;" class="aac-list-footer">'+ base64img +api.source_identifier+'</div>').insertAfter(list);
 
