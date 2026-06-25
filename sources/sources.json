@@ -23,6 +23,16 @@
             "token": "api-key"
         },        
         {
+            "identifier": "mrnf.gouv.qc.ca",
+            "description": "<i>Adresses Québec</i> is a geodatabase resulting from a government partnership and collaboration with municipalities. It was created using the expertise and government mission data of its partners.<br>For more information, visit <a href='https://mrnf.gouv.qc.ca/repertoire-geographique/adresses-quebec-aqgeobati/' target='_blank' rel='noopener noreferrer'>mrnf.gouv.qc.ca</a>.",
+            "documentation": "https://servicescarto.mrnf.gouv.qc.ca/pes/rest/services/Territoire/Adresse_Geocodage/GeocodeServer",
+            "url": "servicescarto.mrnf.gouv.qc.ca",
+            "endpoint": "/pes/rest/services/Territoire/Adresse_Geocodage/GeocodeServer/suggest?f=pjson",
+            "secondary": true,
+            "limit": "maxSuggestions",
+            "term": "text"
+        },        
+        {
             "identifier": "your.api.here",
             "description": "If you would like to add your own API please make a Pull Request via Github. More information can be found in the docs."
         }
