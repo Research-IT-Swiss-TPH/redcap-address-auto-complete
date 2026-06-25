@@ -43,6 +43,10 @@
                     "value": "getaddress.io"
                 },                
                 {
+                    "name": "mrnf.gouv.qc.ca",
+                    "value": "mrnf.gouv.qc.ca"
+                },                
+                {
                     "name": "your.api.here",
                     "value": "your.api.here"
                 }
@@ -136,6 +140,17 @@
                 {
                     "key": "field-number",
                     "name": "<i>Number</i>",
+                    "type": "field-list",
+                    "required": true,
+                    "branchingLogic": {
+                        "field": "enable-advanced-save",
+                        "op": "=",
+                        "value": 1
+                    }
+                },
+                {
+                    "key": "field-apt",
+                    "name": "<i>Apartment Number</i>",
                     "type": "field-list",
                     "required": true,
                     "branchingLogic": {

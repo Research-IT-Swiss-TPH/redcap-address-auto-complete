@@ -75,6 +75,7 @@ STPH_addressAutoComplete.init = function() {
           modal.find('.modal-title').text(lang.cam_title);
           modal.find('label[for=custom-street]').text(lang.cam_field_street);
           modal.find('label[for=custom-number]').text(lang.cam_field_number);
+          modal.find('label[for=custom-apt]').text(lang.cam_field_apt);
           modal.find('label[for=custom-city]').text(lang.cam_field_city);
           modal.find('label[for=custom-code]').text(lang.cam_field_code);
           modal.find('label[for=custom-country]').text(lang.cam_field_country);
@@ -85,6 +86,7 @@ STPH_addressAutoComplete.init = function() {
             event.preventDefault();
             var street = $('#custom-address-modal-wrapper-'+iid.f+' #custom-street').val();
             var number = $('#custom-address-modal-wrapper-'+iid.f+' #custom-number').val();
+            var apt = $('#custom-address-modal-wrapper-'+iid.f+' #custom-apt').val();
             var code = $('#custom-address-modal-wrapper-'+iid.f+' #custom-code').val();
             var city = $('#custom-address-modal-wrapper-'+iid.f+' #custom-city').val();
             var country = $('#custom-address-modal-wrapper-'+iid.f+' #custom-country').val();
@@ -95,7 +97,7 @@ STPH_addressAutoComplete.init = function() {
             // Save into fields if enabled
             if(conf.options.enable_advanced_save)
             {
-              var as_data = { street: street, number:  number, code: code, city: city, country: country, note: note};
+              var as_data = { street: street, number:  number, apt: apt, code: code, city: city, country: country, note: note};
               STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
             }
                     
@@ -191,7 +193,7 @@ STPH_addressAutoComplete.init = function() {
                 session_id: help.session_id,
                 survey_hash: help.survey_hash,
                 source: api.source_identifier,
-                results: JSON.stringify(Object.values(data)[0]),
+                results: JSON.stringify(Object.values(data)[STPH_addressAutoComplete.configuration.api.api_attr_index]),
                 redcap_csrf_token: help.csrf_token
               })
               .done(function(mappedData){
@@ -216,8 +218,9 @@ STPH_addressAutoComplete.init = function() {
           var top = list.position().top + list.outerHeight();
 
           //  Get API Source Logo
+          var base64img = '';
           if(api.base64_logo) {
-            var base64img = '<image style="margin-right:5px;" src="data:image/svg+xml;base64,' + api.base64_logo + '" alt="api-logo" width="10">';
+            base64img = '<image style="margin-right:5px;" src="data:image/svg+xml;base64,' + api.base64_logo + '" alt="api-logo" width="10">';
           }
           $('<div style="left:'+left+'px;top:'+top +'px;width:'+width+'px;" class="aac-list-footer">'+ base64img +api.source_identifier+'</div>').insertAfter(list);
 
@@ -262,7 +265,7 @@ STPH_addressAutoComplete.init = function() {
 
               //  If advanced save is enabled save parts as well
               if(STPH_addressAutoComplete.configuration.options.enable_advanced_save) {
-                var as_data = { street: ui_s.street, number:  ui_s.number, code: ui_s.code, city: ui_s.city, country: "", note: ""};
+                var as_data = { street: ui_s.street, number:  ui_s.number, apt: ui_s.apt, code: ui_s.code, city: ui_s.city, country: ui_s.country, note: ""};
                 STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
               }
 
@@ -276,7 +279,7 @@ STPH_addressAutoComplete.init = function() {
 
             //  If advanced save is enabled save parts as well
             if(STPH_addressAutoComplete.configuration.options.enable_advanced_save) {
-              var as_data = { street: ui.item.parts.street, number:  ui.item.parts.number, code: ui.item.parts.code, city: ui.item.parts.city, country: "", note: ""};
+              var as_data = { street: ui.item.parts.street, number:  ui.item.parts.number, apt: ui.item.parts.apt, code: ui.item.parts.code, city: ui.item.parts.city, country: ui.item.parts.country, note: ""};
               STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
             }
             
@@ -400,7 +403,7 @@ STPH_addressAutoComplete.resetFields = function(iid) {
   }
 
   if(STPH_addressAutoComplete.configuration.options.enable_advanced_save) {
-    var as_data = { street: "", number:  "", code: "", city: "", country: "", note: ""};
+    var as_data = { street: "", number:  "", apt: "", code: "", city: "", country: "", note: ""};
     STPH_addressAutoComplete.handleAdvancedSave(as_data, iid.a);
   }
 
@@ -415,6 +418,7 @@ STPH_addressAutoComplete.handleAdvancedSave = function(data, advanced_fields) {
   //  Define targets
   var save_street = $('#'+advanced_fields.street+'-tr').find('input');
   var save_number = $('#'+advanced_fields.number+'-tr').find('input');
+  var save_apt = $('#'+advanced_fields.apt+'-tr').find('input');
   var save_code = $('#'+advanced_fields.code+'-tr').find('input');
   var save_city = $('#'+advanced_fields.city+'-tr').find('input');
   var save_country = $('#'+advanced_fields.country+'-tr').find('input');
@@ -422,6 +426,7 @@ STPH_addressAutoComplete.handleAdvancedSave = function(data, advanced_fields) {
 
   save_street.val(data.street);
   save_number.val(data.number);
+  save_apt.val(data.apt);
   save_code.val(data.code);
   save_city.val(data.city);
   save_country.val(data.country);

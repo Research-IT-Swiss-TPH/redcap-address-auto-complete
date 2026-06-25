@@ -200,7 +200,8 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
                 "url_params"            => $this->getUrlParams(),
                 "base64_logo"           => $this->getApiLogoAsBase64(),
                 "source_identifier"     => $this->api_config->identifier,
-                "has_secondary_action"  => $this->api_config->secondary
+                "has_secondary_action"  => $this->api_config->secondary,
+                "api_attr_index"        => $this->getApiAttributeIndex()
             ),
             "options" => array(
                 "enable_for_data_entry" => $this->isEnabledForDataEntry,
@@ -235,6 +236,7 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
                 $this->instructions[0]["advanced_fields"] = array(
                     "street" => $this->getProjectSetting("field-street"),
                     "number" => $this->getProjectSetting("field-number"),
+                    "apt" => $this->getProjectSetting("field-apt"),
                     "code" => $this->getProjectSetting("field-code"),
                     "city" => $this->getProjectSetting("field-city"),
                     "country" => $this->getProjectSetting("field-country"),
@@ -295,6 +297,7 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
                     "advanced_fields"   => array(
                         "street"    => $instruction_raw["field-street"],
                         "number"    => $instruction_raw["field-number"],
+                        "apt"       => $instruction_raw["field-apt"],
                         "code"      => $instruction_raw["field-code"],
                         "city"      => $instruction_raw["field-city"],
                         "country"   => $instruction_raw["field-country"],
@@ -408,6 +411,25 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
     }
 
     /**
+     * Gets the attribute index in the API response where the desired data is located
+     *
+     * @return int
+     * @since 3.5.5
+     * @todo Use the name of the attribute that contains the results instead of its position in the JSON object
+     *
+     */
+    private function getApiAttributeIndex(): int
+    {
+        $map = [
+            // "your.api.here" => 1,
+        ];
+
+        // The fallback value is 0
+        return (int) ($map[$this->api_source] ?? 0);
+
+    }
+
+    /**
      * Renders the module
      *
      * @since 1.0.0
@@ -447,6 +469,7 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
             "cam_title" => $this->tt("cam_title"),
             "cam_field_street" => $this->tt("cam_field_street"),
             "cam_field_number" => $this->tt("cam_field_number"),
+            "cam_field_apt" => $this->tt("cam_field_apt"),
             "cam_field_city" => $this->tt("cam_field_city"),
             "cam_field_code" => $this->tt("cam_field_code"),
             "cam_field_country" => $this->tt("cam_field_country"),
@@ -513,7 +536,7 @@ class addressAutoComplete extends \ExternalModules\AbstractExternalModule
         
         //$allowedSources = self::getAllowedSources();    // psalm false negative
         //$allowedSources = array_column((json_decode(file_get_contents("sources/sources.json")))->sources, "identifier");  // identical to getAllowedSources()
-        $allowedSources = ["geo.admin.ch", "getaddress.io"];    //hard coded works
+        $allowedSources = ["geo.admin.ch", "getaddress.io", "mrnf.gouv.qc.ca"];    //hard coded works
 
         if(!in_array($identifier,  $allowedSources, true)) {
            return [];
